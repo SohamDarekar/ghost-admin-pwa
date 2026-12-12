@@ -119,10 +119,8 @@ function PostRow({ post, type }: { post: Post; type: ContentType }) {
             <Pill status={status} />
             <span>{date}</span>
           </span>
-          <span className="post-row-sub">
-            {post.authors?.[0]?.name}
-            {post.tags?.length ? ` · ${post.tags.map((t) => t.name).join(', ')}` : ''}
-          </span>
+          {/* Single-author site: show tags only, no author line. */}
+          {post.tags?.length ? <span className="post-row-sub">{post.tags.map((t) => t.name).join(', ')}</span> : null}
         </div>
       </Link>
     </li>

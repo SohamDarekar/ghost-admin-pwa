@@ -10,6 +10,7 @@ import { useToast } from '../components/feedback';
 import { EmptyState, ErrorState, Pill, Segmented, Skeleton, Thumb } from '../components/ui';
 import { formatDate, formatNumber, formatPercent } from '../lib/format';
 import { shareUrl } from '../lib/share';
+import { usePublicSite } from '../lib/siteUrl';
 
 // Endpoints are the ones Ghost 6 Admin's analytics overview calls
 // (clients/admin-x-framework/src/api/stats.ts, clients/admin/src/analytics/hooks/*).
@@ -151,6 +152,7 @@ function Delta({ value }: { value: number }) {
 
 function LatestPost() {
   const toast = useToast();
+  const publicSite = usePublicSite();
   const q = useQuery({
     queryKey: ['stats', 'latest'],
     queryFn: async () => {
@@ -225,7 +227,7 @@ function LatestPost() {
             type="button"
             className="btn btn-secondary"
             onClick={async () => {
-              const r = await shareUrl(post.url, post.title);
+              const r = await shareUrl(publicSite.linkFor(post, 'post') || post.url, post.title);
               if (r === 'copied') toast.success('Link copied');
             }}
           >

@@ -9,6 +9,7 @@ export interface AppOptions {
   ghostPublicUrl: URL;
   staticRoot: string;
   maxBodyBytes: number;
+  site?: { url: string; postPath: string; pagePath: string };
 }
 
 const NO_CACHE = 'no-cache';
@@ -17,6 +18,12 @@ const IMMUTABLE = 'public, max-age=31536000, immutable';
 export function createApp(opts: AppOptions) {
   const app = new Hono();
   const target = { publicUrl: opts.ghostPublicUrl };
+
+  // Non-secret runtime settings for the client (public site URL + permalink patterns).
+  app.get('/app-config.json', (c) => {
+    c.header('cache-control', NO_CACHE);
+    return c.json({ site: opts.site ?? null });
+  });
 
   app.get('/healthz', async (c) => {
     let ghost = false;

@@ -263,8 +263,8 @@ html.kb-open .tabbar {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  height: 56px;
-  padding: 0 var(--space-lg) 0 var(--space-md);
+  height: 48px;
+  padding: 0 var(--space-md) 0 var(--space-md);
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -815,8 +815,8 @@ button.row:active {
 
 .thumb {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: var(--color-raised);
@@ -862,8 +862,8 @@ button.row:active {
 }
 
 .sk-thumb {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   flex: none;
 }
 
@@ -1253,4 +1253,9 @@ html.kb-open .savebar {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Posts without a feature image: no empty placeholder box, text uses the full width. */
+.thumb-empty {
+  display: none;
 }

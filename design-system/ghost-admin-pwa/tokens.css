@@ -99,18 +99,18 @@
   --font-heading: var(--font-body);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-caption: 16px;
-  --text-body: 17px;
-  --text-title: 20px;
-  --text-section: 24px;
-  --text-screen: 28px;
-  --text-large: 34px;
+  --text-body: 16px;
+  --text-title: 18px;
+  --text-section: 20px;
+  --text-screen: 24px;
+  --text-large: 28px;
   --leading-body: 1.5;
   --leading-heading: 1.25;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-  --measure: 38rem;
+  --measure: 608px;
 }
 
 /* === SPACING / SHAPE / SIZE === */
@@ -128,8 +128,8 @@
   --radius-sheet: 20px;
   --radius-pill: 999px;
   --tap: 44px;
-  --tabbar-h: 56px;
-  --header-h: 52px;
+  --tabbar-h: 52px;
+  --header-h: 48px;
   --content-max: 640px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);

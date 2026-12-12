@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, Copy, Eye, ExternalLink, Trash2 } from 'lucide-react';
 import { ghost, errorMessage } from '../api/client';
+import { usePublicSite } from '../lib/siteUrl';
 import { copyPost, deletePost, useAuthors, useSettings, useSite, useTiers, type ContentType } from '../api/hooks';
 import type { Post, User } from '../api/types';
 import { Sheet } from '../components/Sheet';
@@ -33,6 +34,7 @@ export function PostSettings({ open, onClose, type, post, patch, setPatch, onSav
   const navigate = useNavigate();
   const qc = useQueryClient();
   const { data: site } = useSite();
+  const publicSite = usePublicSite();
   const { data: settings } = useSettings();
   const { data: tiers = [] } = useTiers();
   const { data: authors = [] } = useAuthors();
@@ -55,7 +57,8 @@ export function PostSettings({ open, onClose, type, post, patch, setPatch, onSav
     });
   const str = (k: keyof Post) => ((v(k) as string | null) ?? '') as string;
 
-  const siteUrl = (site?.url || '').replace(/\/$/, '');
+  const siteUrl = publicSite.url || (site?.url || '').replace(/\/$/, '');
+  const publicLink = publicSite.linkFor({ slug: str('slug') }, isPage ? 'page' : 'post');
   const metaTitle = str('meta_title') || v('title') || '';
   const metaDesc = str('meta_description') || str('custom_excerpt') || '';
   const visibility = v('visibility');
@@ -140,7 +143,7 @@ export function PostSettings({ open, onClose, type, post, patch, setPatch, onSav
             onBlur={(e) => set('slug', slugify(e.target.value) || post.slug)}
             autoCapitalize="off"
             autoCorrect="off"
-            hint={`${siteUrl}/${str('slug')}/`}
+            hint={publicLink || `${siteUrl}/${str('slug')}/`}
           />
           <TextField
             label="Publish date"
@@ -206,7 +209,7 @@ export function PostSettings({ open, onClose, type, post, patch, setPatch, onSav
 
           <Group>
             <Row label="Preview" icon={<Eye size={20} />} onClick={() => setView('preview')} />
-            {post.status !== 'draft' && post.url && <Row label="View on site" icon={<ExternalLink size={20} />} to={post.url} external />}
+            {post.status !== 'draft' && post.url && <Row label="View on site" icon={<ExternalLink size={20} />} to={publicSite.linkFor(post, isPage ? 'page' : 'post') || post.url} external />}
             <Row label="Meta data" detail={str('meta_title') || str('meta_description') ? 'Set' : 'Default'} onClick={() => setView('meta')} />
             <Row label="X card" detail={str('twitter_title') || str('twitter_image') ? 'Set' : 'Default'} onClick={() => setView('x')} />
             <Row label="Facebook card" detail={str('og_title') || str('og_image') ? 'Set' : 'Default'} onClick={() => setView('facebook')} />
@@ -223,7 +226,7 @@ export function PostSettings({ open, onClose, type, post, patch, setPatch, onSav
       {view === 'meta' && (
         <div className="form">
           <div className="google-preview" aria-label="Search result preview">
-            <span className="gp-url">{siteUrl.replace(/^https?:\/\//, '')} › {str('slug')}</span>
+            <span className="gp-url">{(publicLink || siteUrl).replace(/^https?:\/\//, '').split('/').filter(Boolean).join(' › ')}</span>
             <span className="gp-title">{metaTitle}</span>
             <span className="gp-desc">{metaDesc || 'No description yet. Search engines will use an excerpt of the text.'}</span>
           </div>

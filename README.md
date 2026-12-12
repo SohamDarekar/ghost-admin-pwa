@@ -22,6 +22,9 @@ self-hosted Ghost over the internal Docker network.
    | `GHOST_INTERNAL_URL` | `http://ghost:2368` |
    | `GHOST_PUBLIC_URL` | `https://ghost.sohamdarekar.dev` |
    | `PORT` | `3000` |
+   | `SITE_URL` | `https://blog.sohamdarekar.dev` (used for "View site" and share links) |
+   | `SITE_POST_PATH` | `/blog/{slug}` |
+   | `SITE_PAGE_PATH` | `/{slug}` |
 
 5. Leave **Domains** empty (no Caddy labels: this must not be public). Deploy.
 6. Check: `ssh nexus-vps 'curl -s http://127.0.0.1:3143/healthz'` → `{"ok":true,"ghost":true}`.

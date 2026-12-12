@@ -35,7 +35,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/index.html',
         // Never treat the Admin API or health check as navigations.
-        navigateFallbackDenylist: [/^\/ghost\//, /^\/healthz/],
+        navigateFallbackDenylist: [/^\/ghost\//, /^\/healthz/, /^\/app-config\.json/],
         // No runtime caching at all: Admin API responses must never be cached.
         runtimeCaching: [],
         cleanupOutdatedCaches: true,
@@ -53,6 +53,7 @@ export default defineConfig({
     proxy: {
       '/ghost/api/admin': { target: API_TARGET, changeOrigin: false },
       '/healthz': { target: API_TARGET },
+      '/app-config.json': { target: API_TARGET },
     },
   },
   preview: {

@@ -9,6 +9,10 @@ services:
       GHOST_INTERNAL_URL: ${GHOST_INTERNAL_URL:-http://ghost:2368}
       GHOST_PUBLIC_URL: ${GHOST_PUBLIC_URL:-https://ghost.sohamdarekar.dev}
       PORT: 3000
+      # Public front end readers see ("View site", share links).
+      SITE_URL: ${SITE_URL:-https://blog.sohamdarekar.dev}
+      SITE_POST_PATH: ${SITE_POST_PATH:-/blog/{slug}}
+      SITE_PAGE_PATH: ${SITE_PAGE_PATH:-/{slug}}
     networks:
       - coolify
     healthcheck:

@@ -9,6 +9,7 @@ import { useConfirm, useToast } from '../components/feedback';
 import { Button, Segmented, SelectField, TextField } from '../components/ui';
 import { formatDateTime, formatNumber, fromLocalInput, toLocalInput } from '../lib/format';
 import { shareUrl } from '../lib/share';
+import { usePublicSite } from '../lib/siteUrl';
 
 type PublishType = 'publish' | 'publish+send' | 'send';
 type When = 'now' | 'later';
@@ -32,6 +33,7 @@ interface Props {
 export function PublishFlow({ open, onClose, type, post, save }: Props) {
   const toast = useToast();
   const confirm = useConfirm();
+  const publicSite = usePublicSite();
   const { data: settings } = useSettings();
   const { data: newsletters = [] } = useNewsletters();
   const noun = type === 'posts' ? 'post' : 'page';
@@ -269,7 +271,7 @@ export function PublishFlow({ open, onClose, type, post, save }: Props) {
           </p>
           <div className="confirm-actions">
             {result.status === 'published' && !result.email_only && (
-              <Button tone="primary" block onClick={() => shareUrl(result.url, result.title)}>
+              <Button tone="primary" block onClick={() => shareUrl(publicSite.linkFor(result, type === 'pages' ? 'page' : 'post') || result.url, result.title)}>
                 Share {noun}
               </Button>
             )}

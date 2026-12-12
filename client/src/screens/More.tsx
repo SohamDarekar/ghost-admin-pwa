@@ -6,9 +6,11 @@ import { useMe, useSite } from '../api/hooks';
 import { Header, SiteBadge } from '../components/layout';
 import { useConfirm, useToast } from '../components/feedback';
 import { Avatar, Group, Row } from '../components/ui';
+import { usePublicSite } from '../lib/siteUrl';
 
 export function More() {
   const { data: site } = useSite();
+  const publicSite = usePublicSite();
   const { data: me } = useMe();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -47,7 +49,7 @@ export function More() {
           <Row to="/tags" icon={<Tags size={22} />} label="Tags" />
           <Row to="/members/labels" icon={<Tag size={22} />} label="Member labels" />
           <Row to="/settings" icon={<Settings size={22} />} label="Settings" />
-          {site && <Row to={site.url} external icon={<ExternalLink size={22} />} label="View site" />}
+          {publicSite.url && <Row to={publicSite.url} external icon={<ExternalLink size={22} />} label="View site" />}
         </Group>
         <Group>
           <Row onClick={signOut} icon={<LogOut size={22} />} label="Sign out" danger chevron={false} />

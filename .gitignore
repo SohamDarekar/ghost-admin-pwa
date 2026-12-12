@@ -10,3 +10,4 @@ playwright-report/
 .DS_Store
 scripts/.tmp/
 *.tsbuildinfo
+e2e/.tmp/

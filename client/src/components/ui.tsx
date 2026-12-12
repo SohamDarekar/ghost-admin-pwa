@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import {
   forwardRef,
   useEffect,
@@ -56,11 +57,14 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 });
 
 export function Fab({ label, icon, onClick }: { label: string; icon: ReactNode; onClick: () => void }) {
-  return (
+  // Portal to <body>: animated/transformed page wrappers would otherwise become the
+  // containing block for position:fixed and the button would float mid-list.
+  return createPortal(
     <button type="button" className="fab" onClick={onClick} aria-label={label}>
       {icon}
       <span className="fab-label">{label}</span>
-    </button>
+    </button>,
+    document.body,
   );
 }
 

@@ -16,6 +16,8 @@
 }
 
 html {
+  /* 1rem = 10px, as in Ghost Admin: Koenig's rem sizes assume it. App CSS uses px tokens. */
+  font-size: 62.5%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -149,7 +151,6 @@ button:disabled {
 .page {
   max-width: var(--content-max);
   margin: 0 auto;
-  will-change: transform;
   transition: transform var(--dur-sheet) var(--ease);
 }
 
