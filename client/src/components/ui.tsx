@@ -413,10 +413,11 @@ export function Pill({ status, children }: { status: string; children?: ReactNod
 }
 
 export function Avatar({ name, email, src, size = 40 }: { name?: string | null; email?: string; src?: string | null; size?: number }) {
-  if (src) return <img className="avatar" src={src} alt="" width={size} height={size} loading="lazy" />;
+  // Initials always render; a (possibly blank Gravatar) image sits on top and hides itself on error.
   return (
     <span className="avatar avatar-initials" style={{ width: size, height: size }} aria-hidden>
       {initials(name, email)}
+      {src && <img src={src} alt="" width={size} height={size} loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} />}
     </span>
   );
 }

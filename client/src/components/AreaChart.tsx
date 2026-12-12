@@ -44,9 +44,16 @@ export function AreaChart({ data, label, height = 160 }: { data: Point[]; label:
 
   return (
     <figure className="chart" aria-labelledby={`${id}-cap`}>
-      <figcaption id={`${id}-cap`} className="chart-readout" aria-live="polite">
-        <span className="chart-readout-value">{formatNumber(data[shown].value)}</span>
-        <span className="chart-readout-date">{formatDate(data[shown].date)}</span>
+      {/* Readout only while inspecting, so the headline number isn't repeated. */}
+      <figcaption id={`${id}-cap`} className={`chart-readout${active === null ? ' idle' : ''}`} aria-live="polite">
+        {active === null ? (
+          <span className="chart-readout-date">Tap the chart to see a day</span>
+        ) : (
+          <>
+            <span className="chart-readout-value">{formatNumber(data[shown].value)}</span>
+            <span className="chart-readout-date">{formatDate(data[shown].date)}</span>
+          </>
+        )}
       </figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}

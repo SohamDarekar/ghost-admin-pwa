@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -42,11 +42,18 @@ export function Sheet({ open, onClose, title, children, footer, tall, leading, l
     }
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // focus first control; lock background scroll
+  // Focus the first control as soon as the panel exists: synchronously, still inside the
+  // tap that opened it, which is what lets iOS Safari raise the keyboard.
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const el = panel.current;
+    const target = el?.querySelector<HTMLElement>('[data-autofocus]') ?? el;
+    target?.focus({ preventScroll: true });
+  }, [mounted]);
+
+  // lock background scroll
   useEffect(() => {
     if (!visible) return;
-    const el = panel.current;
-    el?.querySelector<HTMLElement>('[data-autofocus]')?.focus() ?? el?.focus();
     document.documentElement.classList.add('sheet-open');
     return () => document.documentElement.classList.remove('sheet-open');
   }, [visible]);

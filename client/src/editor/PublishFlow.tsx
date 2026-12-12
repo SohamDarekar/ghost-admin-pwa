@@ -137,7 +137,8 @@ export function PublishFlow({ open, onClose, type, post, save }: Props) {
     }
   };
 
-  if (post.status !== 'draft') {
+  // Already live/scheduled when opened: offer to revert. (Not mid-flow, or we'd hide the success step.)
+  if (post.status !== 'draft' && step === 'options' && !busy) {
     return (
       <Sheet open={open} onClose={onClose} title={post.status === 'scheduled' ? 'Scheduled' : 'Published'}>
         <div className="confirm">

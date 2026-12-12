@@ -227,8 +227,9 @@ function AddMemberSheet({ open, onClose }: { open: boolean; onClose: () => void 
   const qc = useQueryClient();
   const toast = useToast();
   const navigate = useNavigate();
+  // Clear on close (not on open) so the reset can never race the first keystrokes.
   useEffect(() => {
-    if (open) {
+    if (!open) {
       setName('');
       setEmail('');
       setError(null);
