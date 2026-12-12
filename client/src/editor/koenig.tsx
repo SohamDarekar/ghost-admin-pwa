@@ -1,6 +1,7 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { KoenigComposer, KoenigEditor, WordCountPlugin } from '@tryghost/koenig-lexical';
 import '@tryghost/koenig-lexical/style.css';
+import '../styles/koenig-min16.css';
 import { ghost } from '../api/client';
 import { useConfig, useSettings, useSite, useSnippets, type ContentType, type SettingsMap } from '../api/hooks';
 import type { Label, Post, Snippet } from '../api/types';

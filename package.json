@@ -17,7 +17,8 @@
     "ghost:up": "docker compose -f dev/docker-compose.ghost.yml up -d",
     "ghost:down": "docker compose -f dev/docker-compose.ghost.yml down -v",
     "seed": "node dev/seed.mjs",
-    "contrast": "node scripts/contrast.mjs"
+    "contrast": "node scripts/contrast.mjs",
+    "koenig:min16": "node scripts/koenig-min16.mjs"
   },
   "engines": {
     "node": ">=22"

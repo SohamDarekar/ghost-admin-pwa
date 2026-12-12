@@ -645,9 +645,10 @@
 .editor-main {
   max-width: calc(var(--measure) + var(--space-3xl) * 2);
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-md) calc(40dvh + var(--kb-inset, 0px));
-  /* room on the left for Koenig's + card button */
-  padding-left: max(var(--space-2xl), calc(var(--safe-left) + var(--space-2xl)));
+  /* Symmetric gutters: Koenig centres full-width cards on the column, so uneven padding
+     shifts them sideways. 32px fits Koenig's + button (left: -32px on small screens). */
+  padding: var(--space-lg) calc(var(--space-xl) + var(--safe-right)) calc(40dvh + var(--kb-inset, 0px))
+    calc(var(--space-xl) + var(--safe-left));
 }
 
 .editor-title {
@@ -700,7 +701,19 @@
 .koenig-wrap input,
 .koenig-wrap textarea,
 .koenig-wrap select,
+.koenig-wrap [contenteditable='true'],
+.koenig-lexical input,
+.koenig-lexical textarea,
+.koenig-lexical select,
+.koenig-lexical [contenteditable='true'],
 [data-kg-portal] input,
-[data-kg-portal] textarea {
-  font-size: max(16px, 1em);
+[data-kg-portal] textarea,
+[data-kg-portal] [contenteditable='true'] {
+  font-size: max(16px, 1em) !important;
+}
+
+/* Wide/full-width cards use 100vw maths; never let them push the page sideways. */
+.editor-shell,
+.editor-main {
+  overflow-x: clip;
 }

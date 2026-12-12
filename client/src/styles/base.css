@@ -40,6 +40,10 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  overflow-x: clip;
+}
+
 html.sheet-open body {
   overflow: hidden;
 }
