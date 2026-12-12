@@ -1,0 +1,25 @@
+# Throwaway local Ghost for development and e2e tests. Never used in production.
+name: ghost-admin-pwa-dev
+services:
+  ghost:
+    image: ghost:6-alpine
+    ports:
+      - "127.0.0.1:2368:2368"
+    environment:
+      url: http://localhost:2368
+      NODE_ENV: development
+      database__client: sqlite3
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      security__staffDeviceVerification: "false"
+      mail__transport: SMTP
+      mail__options__host: mailpit
+      mail__options__port: 1025
+      logging__level: warn
+    volumes:
+      - ghost-content:/var/lib/ghost/content
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+volumes:
+  ghost-content:
