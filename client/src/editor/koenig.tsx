@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KoenigComposer, KoenigEditor, WordCountPlugin } from '@tryghost/koenig-lexical';
 import '@tryghost/koenig-lexical/style.css';
 import '../styles/koenig-min16.css';
@@ -235,6 +235,8 @@ function useCardConfig(type: ContentType, post: Pick<Post, 'visibility'> | null,
 // ---------- Editor body ----------
 
 export interface KoenigAPI {
+  /** The underlying Lexical editor (Lexical is bundled inside Koenig, so typed loosely). */
+  editorInstance?: { update: (fn: () => void, opts?: { discrete?: boolean }) => void; getRootElement: () => HTMLElement | null };
   focusEditor: (opts?: { position?: 'top' | 'bottom' }) => void;
   blurEditor: () => void;
   serialize: () => string;
@@ -268,6 +270,15 @@ export const KoenigBody = memo(function KoenigBody({
   const { data: settings } = useSettings();
   const cardConfig = useCardConfig(type, post, settings);
   const handleChange = useCallback((state: unknown) => onChange(JSON.stringify(state)), [onChange]);
+  const editorRef = useRef<KoenigAPI['editorInstance']>(undefined);
+  const onRegisterAPI = useCallback(
+    (api: KoenigAPI | null) => {
+      editorRef.current = api?.editorInstance;
+      registerAPI(api);
+    },
+    [registerAPI],
+  );
+  usePlusButtonOnIOS(editorRef);
 
   if (!cardConfig) return <div className="editor-loading" aria-busy="true" />;
   return (
@@ -285,7 +296,7 @@ export const KoenigBody = memo(function KoenigBody({
             darkMode={darkMode}
             placeholderText={type === 'pages' ? 'Begin writing your page...' : 'Begin writing your post...'}
             onChange={handleChange}
-            registerAPI={registerAPI}
+            registerAPI={onRegisterAPI}
             cursorDidExitAtTop={cursorDidExitAtTop}
           />
           <WordCountPlugin onChange={onWordCount} />
@@ -294,3 +305,52 @@ export const KoenigBody = memo(function KoenigBody({
     </div>
   );
 });
+
+/**
+ * Koenig shows its "+" card button only when, right after a Lexical update, the DOM caret's
+ * anchorNode is the empty <p> itself. iOS Safari often leaves the caret on the <br> inside
+ * that <p>, or settles the selection after Koenig's check, so "+" only showed on the first
+ * line. On each selectionchange: if the caret is in an empty paragraph and no "+" is shown,
+ * put the caret on (p, 0) and run an empty update so Koenig checks again.
+ */
+function usePlusButtonOnIOS(editorRef: { current: KoenigAPI['editorInstance'] }) {
+  useEffect(() => {
+    let frame = 0;
+    let nudged: Element | null = null;
+    const check = () => {
+      frame = 0;
+      const editor = editorRef.current;
+      const root = editor?.getRootElement();
+      const sel = window.getSelection();
+      if (!editor || !root || !sel || sel.rangeCount === 0 || !sel.isCollapsed || !sel.anchorNode) return;
+      const anchor = sel.anchorNode;
+      const el = anchor.nodeType === Node.ELEMENT_NODE ? (anchor as Element) : anchor.parentElement;
+      const p = el?.closest('p');
+      if (!p || p.parentElement !== root || p.textContent !== '') return;
+      if (document.querySelector('[data-kg-plus-container]')) {
+        nudged = null;
+        return;
+      }
+      if (nudged === p) return; // tried once for this paragraph; don't loop
+      nudged = p;
+      if (anchor !== p || sel.anchorOffset !== 0) sel.collapse(p, 0);
+      // An update with no changes doesn't commit, so Koenig's update listener wouldn't run.
+      // Mark the pending selection dirty (Lexical internal, bundled in Koenig) to force a commit.
+      editor.update(
+        () => {
+          const pending = (editor as unknown as { _pendingEditorState?: { _selection?: { dirty: boolean } | null } })._pendingEditorState;
+          if (pending?._selection) pending._selection.dirty = true;
+        },
+        { discrete: true },
+      );
+    };
+    const onSelectionChange = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    document.addEventListener('selectionchange', onSelectionChange);
+    return () => {
+      document.removeEventListener('selectionchange', onSelectionChange);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [editorRef]);
+}
