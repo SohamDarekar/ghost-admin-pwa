@@ -48,6 +48,14 @@
   --color-info-soft: rgba(94, 168, 255, 0.14);
   --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.5);
   --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+  /* toasts use the inverse surface (foreground colour), so icons need the other theme's tones */
+  --color-toast-positive: #15803D;
+  --color-toast-destructive: #C81E1E;
+  /* Google search preview always renders Google's light palette */
+  --gp-bg: #FFFFFF;
+  --gp-text: #202124;
+  --gp-muted: #4D5156;
+  --gp-link: #1A0DAB;
 }
 
 @media (prefers-color-scheme: light) {
@@ -80,6 +88,8 @@
     --color-info-soft: rgba(29, 78, 216, 0.08);
     --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.12);
     --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.18);
+    --color-toast-positive: #30CF43;
+    --color-toast-destructive: #F45A4F;
   }
 }
 
